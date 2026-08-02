@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr: Mohamed Shoman - Online Coaching</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff5e00;
+            --primary-hover: #e05300;
+            --dark-bg: #121212;
+            --card-bg: #1e1e1e;
+            --text-light: #f4f4f4;
+            --text-gray: #a0a0a0;
+            --border-color: #333;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* Navbar */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 5%;
+            background-color: rgba(0,0,0,0.85);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 900;
+            color: var(--primary);
+            text-transform: uppercase;
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            padding: 5px 15px;
+            font-weight: bold;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        .lang-btn:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        /* Hero Header */
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.85)), url('https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=1000') center/cover;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 20px;
+            color: var(--text-gray);
+        }
+
+        .btn-main {
+            display: inline-block;
+            background: var(--primary);
+            color: #fff;
+            padding: 12px 30px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 15px rgba(255, 94, 0, 0.4);
+        }
+
+        .btn-main:hover {
+            background: var(--primary-hover);
+            transform: translateY(-3px);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: #fff;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 60px;
+            height: 4px;
+            background: var(--primary);
+            display: block;
+            margin: 8px auto 0;
+            border-radius: 2px;
+        }
+
+        /* Bio Section */
+        .bio-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 50px;
+            border-right: 5px solid var(--primary);
+        }
+
+        .bio-card ul {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        .bio-card li {
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .bio-card li::before {
+            content: '👈🏻';
+            margin-left: 10px;
+        }
+
+        [dir="ltr"] .bio-card li::before {
+            content: '👉🏻';
+            margin-left: 0;
+            margin-right: 10px;
+        }
+
+        /* Pricing Section */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 60px;
+        }
+
+        .price-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        .price-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .price-card h3 {
+            color: var(--primary);
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+        }
+
+        .price-item {
+            margin: 15px 0;
+            padding: 10px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 8px;
+        }
+
+        .old-price {
+            text-decoration: line-through;
+            color: #888;
+            font-size: 0.9rem;
+            margin-left: 5px;
+        }
+
+        /* Wizard Form Section */
+        .form-container {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 30px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .step {
+            display: none;
+        }
+
+        .step.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            background: #2a2a2a;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            color: #fff;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 10px 25px;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-next {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .btn-prev {
+            background: #444;
+            color: #fff;
+        }
+
+        .btn-submit {
+            background: #25D366;
+            color: #fff;
+            width: 100%;
+            padding: 15px;
+            font-size: 1.2rem;
+        }
+
+        .btn-submit:disabled {
+            background: #555;
+            color: #888;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        /* Review Details Table */
+        .review-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        .review-table td {
+            padding: 10px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .review-table td:first-child {
+            font-weight: bold;
+            color: var(--primary);
+            width: 40%;
+        }
+
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 20px 0;
+            background: #2a2a2a;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        .checkbox-container input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--primary);
+            cursor: pointer;
+        }
+
+        @media (max-width: 600px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav>
+        <div class="logo">Dr: Mohamed Shoman</div>
+        <button class="lang-btn" onclick="toggleLanguage()" id="langBtn">English</button>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <h1 id="heroTitle">غير جسمك وحياتك الآن</h1>
+        <p id="heroDesc">تدريب أونلاين برامج مخصصة لك وفق أحدث الأسس العلمية</p>
+        <a href="#register" class="btn-main" id="heroBtn">اشترك الآن</a>
+    </div>
+
+    <div class="container">
+
+        <!-- Bio Section -->
+        <h2 class="section-title" id="bioTitle">نبذة عن Dr: Mohamed Shoman</h2>
+        <div class="bio-card">
+            <ul id="bioList">
+                <li>بكالوريوس كلية علوم الرياضة في تخصص (كمال الأجسام)</li>
+                <li>حاصل علي درجة الماجستير في علوم الرياضة تخصص (كمال الأجسام)</li>
+                <li>حاصل علي اعتماد National Academy of Sports Medicine (NASM)</li>
+                <li>حكم بالاتحاد المصري لكمال الأجسام E.F.B.F</li>
+                <li>أخصائي تغذية رياضيين</li>
+            </ul>
+        </div>
+
+        <!-- Pricing Section -->
+        <h2 class="section-title" id="plansTitle">باقات التدريب</h2>
+        <div class="pricing-grid">
+            
+            <!-- Plan 1 -->
+            <div class="price-card">
+                <h3 id="p1Title">برنامج تدريبي فقط</h3>
+                <div class="price-item"><span id="p1M1">الشهر: 1000 ج.م</span></div>
+                <div class="price-item"><span id="p1M2">الشهرين: 1800 ج.م</span></div>
+                <div class="price-item"><span id="p1M3">الثلاث شهور: 2600 ج.م</span></div>
+            </div>
+
+            <!-- Plan 2 -->
+            <div class="price-card">
+                <h3 id="p2Title">برنامج غذائي فقط</h3>
+                <div class="price-item"><span id="p2M1">الشهر: 1000 ج.م</span></div>
+                <div class="price-item"><span id="p2M2">الشهرين: 1800 ج.م</span></div>
+                <div class="price-item"><span id="p2M3">الثلاث شهور: 2600 ج.م</span></div>
+            </div>
+
+            <!-- Plan 3 -->
+            <div class="price-card" style="border-color: var(--primary);">
+                <h3 id="p3Title">برنامج غذائي وتدريبي</h3>
+                <div class="price-item">
+                    <span id="p3M1">شهر: 1800 ج.م</span> 
+                    <span class="old-price">2000</span>
+                </div>
+                <div class="price-item">
+                    <span id="p3M2">الشهرين: 3500 ج.م</span> 
+                    <span class="old-price">4000</span>
+                </div>
+                <div class="price-item">
+                    <span id="p3M3">الثلاث شهور: 5300 ج.م</span> 
+                    <span class="old-price">6000</span>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Registration Form (Wizard) -->
+        <h2 class="section-title" id="register">نموذج الاشتراك</h2>
+        <div class="form-container">
+            <form id="coachingForm">
+                
+                <!-- Step 1: Personal Info -->
+                <div class="step active" id="step1">
+                    <h3 style="color:var(--primary); margin-bottom:15px;" id="s1Heading">البيانات الشخصية</h3>
+                    <div class="form-group">
+                        <label id="lblFName">الاسم بالكامل</label>
+                        <input type="text" id="fullName" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label id="lblAge">السن</label>
+                            <input type="number" id="age" required>
+                        </div>
+                        <div class="form-group">
+                            <label id="lblGender">النوع</label>
+                            <select id="gender" required>
+                                <option value="ذكر">ذكر</option>
+                                <option value="أنثى">أنثى</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label id="lblWeight">الوزن (كجم)</label>
+                            <input type="number" id="weight" required>
+                        </div>
+                        <div class="form-group">
+                            <label id="lblHeight">الطول (سم)</label>
+                            <input type="number" id="height" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label id="lblPhone">رقم المحمول (واتساب)</label>
+                        <input type="tel" id="phone" required>
+                    </div>
+                    <div class="btn-group" style="justify-content: flex-end;">
+                        <button type="button" class="btn btn-next" onclick="nextStep(1)" id="btnNext1">التالي</button>
+                    </div>
+                </div>
+
+                <!-- Step 2: Training Info -->
+                <div class="step" id="step2">
+                    <h3 style="color:var(--primary); margin-bottom:15px;" id="s2Heading">الخبرة والهدف التدريبي</h3>
+                    
+                    <div class="form-group">
+                        <label id="lblExp">الخبرة التدريبية</label>
+                        <select id="experience">
+                            <option value="أقل من 6 شهور">أقل من 6 شهور</option>
+                            <option value="من 6 شهور لسنة">من 6 شهور لسنة</option>
+                            <option value="من سنة لـ 3 سنوات">من سنة لـ 3 سنوات</option>
+                            <option value="أكثر من 3 سنوات">أكثر من 3 سنوات</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label id="lblDays">عدد أيام التمرين المتاحة أسبوعياً</label>
+                        <select id="days">
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label id="lblGoal">الهدف من التدريب</label>
+                        <input type="text" id="goal" placeholder="تنشيف، تضخيم، خسارة وزن..." required>
+                    </div>
+
+                    <div class="form-group">
+                        <label id="lblHealth">الحالة الصحية (هل يوجد أمراض مزمنة أو إصابات؟)</label>
+                        <select id="healthStatus">
+                            <option value="لا">لا</option>
+                            <option value="نعم">نعم</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label id="lblNotes">ملاحظات إضافية</label>
+                        <textarea id="notes" rows="3"></textarea>
+                    </div>
+
+                    <div class="btn-group">
+                        <button type="button" class="btn btn-prev" onclick="prevStep(2)" id="btnPrev2">السابق</button>
+                        <button type="button" class="btn btn-next" onclick="nextStep(2)" id="btnNext2">التالي لمراجعة البيانات</button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Review & Submit -->
+                <div class="step" id="step3">
+                    <h3 style="color:var(--primary); margin-bottom:15px;" id="s3Heading">مراجعة البيانات</h3>
+                    
+                    <table class="review-table">
+                        <tr><td id="revName">الاسم:</td><td id="rName"></td></tr>
+                        <tr><td id="revAge">السن:</td><td id="rAge"></td></tr>
+                        <tr><td id="revGender">النوع:</td><td id="rGender"></td></tr>
+                        <tr><td id="revWeight">الوزن:</td><td id="rWeight"></td></tr>
+                        <tr><td id="revHeight">الطول:</td><td id="rHeight"></td></tr>
+                        <tr><td id="revPhone">الموبايل:</td><td id="rPhone"></td></tr>
+                        <tr><td id="revExp">الخبرة:</td><td id="rExp"></td></tr>
+                        <tr><td id="revDays">أيام التمرين:</td><td id="rDays"></td></tr>
+                        <tr><td id="revGoal">الهدف:</td><td id="rGoal"></td></tr>
+                        <tr><td id="revHealth">حالة صحية/إصابات:</td><td id="rHealth"></td></tr>
+                        <tr><td id="revNotes">ملاحظات:</td><td id="rNotes"></td></tr>
+                    </table>
+
+                    <div class="checkbox-container">
+                        <input type="checkbox" id="termsCheck" onchange="toggleSubmitBtn()">
+                        <label for="termsCheck" id="lblTerms">أقر أن جميع البيانات صحيحة وأوافق على استخدامها للتواصل</label>
+                    </div>
+
+                    <div class="btn-group">
+                        <button type="button" class="btn btn-prev" onclick="prevStep(3)" id="btnPrev3">تعديل</button>
+                        <button type="button" class="btn btn-submit" id="submitBtn" disabled onclick="sendToWhatsApp()">إرسال الطلب عبر واتساب</button>
+                    </div>
+                </div>
+
+            </form>
+        </div>
+
+    </div>
+
+    <script>
+        let currentLang = 'ar';
+
+        const translations = {
+            ar: {
+                langBtn: "English",
+                heroTitle: "غير جسمك وحياتك الآن",
+                heroDesc: "تدريب أونلاين برامج مخصصة لك وفق أحدث الأسس العلمية",
+                heroBtn: "اشترك الآن",
+                bioTitle: "نبذة عن Dr: Mohamed Shoman",
+                bioList: [
+                    "بكالوريوس كلية علوم الرياضة في تخصص (كمال الأجسام)",
+                    "حاصل علي درجة الماجستير في علوم الرياضة تخصص (كمال الأجسام)",
+                    "حاصل علي اعتماد National Academy of Sports Medicine (NASM)",
+                    "حكم بالاتحاد المصري لكمال الأجسام E.F.B.F",
+                    "أخصائي تغذية رياضيين"
+                ],
+                plansTitle: "باقات التدريب",
+                p1Title: "برنامج تدريبي فقط",
+                p1M1: "الشهر: 1000 ج.م", p1M2: "الشهرين: 1800 ج.م", p1M3: "الثلاث شهور: 2600 ج.م",
+                p2Title: "برنامج غذائي فقط",
+                p2M1: "الشهر: 1000 ج.م", p2M2: "الشهرين: 1800 ج.م", p2M3: "الثلاث شهور: 2600 ج.م",
+                p3Title: "برنامج غذائي وتدريبي",
+                p3M1: "شهر: 1800 ج.م", p3M2: "الشهرين: 3500 ج.م", p3M3: "الثلاث شهور: 5300 ج.م",
+                s1Heading: "البيانات الشخصية",
+                lblFName: "الاسم بالكامل", lblAge: "السن", lblGender: "النوع",
+                lblWeight: "الوزن (كجم)", lblHeight: "الطول (سم)", lblPhone: "رقم المحمول (واتساب)",
+                btnNext: "التالي", btnPrev: "السابق",
+                s2Heading: "الخبرة والهدف التدريبي",
+                lblExp: "الخبرة التدريبية", lblDays: "عدد أيام التمرين المتاحة أسبوعياً",
+                lblGoal: "الهدف من التدريب", lblHealth: "الحالة الصحية (هل يوجد أمراض مزمنة أو إصابات؟)",
+                lblNotes: "ملاحظات إضافية", btnNextReview: "التالي لمراجعة البيانات",
+                s3Heading: "مراجعة البيانات",
+                revName: "الاسم:", revAge: "السن:", revGender: "النوع:", revWeight: "الوزن:",
+                revHeight: "الطول:", revPhone: "الموبايل:", revExp: "الخبرة:", revDays: "أيام التمرين:",
+                revGoal: "الهدف:", revHealth: "حالة صحية/إصابات:", revNotes: "ملاحظات:",
+                lblTerms: "أقر أن جميع البيانات صحيحة وأوافق على استخدامها للتواصل",
+                btnSubmit: "إرسال الطلب عبر واتساب", edit: "تعديل"
+            },
+            en: {
+                langBtn: "عربي",
+                heroTitle: "Transform Your Body & Life Today",
+                heroDesc: "Online coaching tailored scientifically just for you",
+                heroBtn: "Join Now",
+                bioTitle: "About Dr: Mohamed Shoman",
+                bioList: [
+                    "Bachelor's Degree in Sports Science (Bodybuilding Specialty)",
+                    "Master's Degree in Sports Science (Bodybuilding Specialty)",
+                    "Certified by National Academy of Sports Medicine (NASM)",
+                    "Judge at the Egyptian Federation for Bodybuilding (E.F.B.F)",
+                    "Sports Nutrition Specialist"
+                ],
+                plansTitle: "Coaching Plans",
+                p1Title: "Workout Program Only",
+                p1M1: "1 Month: 1000 EGP", p1M2: "2 Months: 1800 EGP", p1M3: "3 Months: 2600 EGP",
+                p2Title: "Nutrition Program Only",
+                p2M1: "1 Month: 1000 EGP", p2M2: "2 Months: 1800 EGP", p2M3: "3 Months: 2600 EGP",
+                p3Title: "Workout & Nutrition Program",
+                p3M1: "1 Month: 1800 EGP", p3M2: "2 Months: 3500 EGP", p3M3: "3 Months: 5300 EGP",
+                s1Heading: "Personal Information",
+                lblFName: "Full Name", lblAge: "Age", lblGender: "Gender",
+                lblWeight: "Weight (kg)", lblHeight: "Height (cm)", lblPhone: "Phone / WhatsApp",
+                btnNext: "Next", btnPrev: "Previous",
+                s2Heading: "Training & Goals",
+                lblExp: "Training Experience", lblDays: "Available Days/Week",
+                lblGoal: "Training Goal", lblHealth: "Health Issues/Injuries?",
+                lblNotes: "Additional Notes", btnNextReview: "Review Data",
+                s3Heading: "Review Information",
+                revName: "Name:", revAge: "Age:", revGender: "Gender:", revWeight: "Weight:",
+                revHeight: "Height:", revPhone: "Phone:", revExp: "Experience:", revDays: "Days:",
+                revGoal: "Goal:", revHealth: "Health/Injuries:", revNotes: "Notes:",
+                lblTerms: "I confirm that all details are accurate and agree to be contacted.",
+                btnSubmit: "Send Request via WhatsApp", edit: "Edit"
+            }
+        };
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+            document.documentElement.lang = currentLang;
+
+            const t = translations[currentLang];
+            document.getElementById('langBtn').innerText = t.langBtn;
+            document.getElementById('heroTitle').innerText = t.heroTitle;
+            document.getElementById('heroDesc').innerText = t.heroDesc;
+            document.getElementById('heroBtn').innerText = t.heroBtn;
+            document.getElementById('bioTitle').innerText = t.bioTitle;
+            
+            const bioUl = document.getElementById('bioList');
+            bioUl.innerHTML = t.bioList.map(item => `<li>${item}</li>`).join('');
+
+            document.getElementById('plansTitle').innerText = t.plansTitle;
+            document.getElementById('p1Title').innerText = t.p1Title;
+            document.getElementById('p1M1').innerText = t.p1M1;
+            document.getElementById('p1M2').innerText = t.p1M2;
+            document.getElementById('p1M3').innerText = t.p1M3;
+
+            document.getElementById('p2Title').innerText = t.p2Title;
+            document.getElementById('p2M1').innerText = t.p2M1;
+            document.getElementById('p2M2').innerText = t.p2M2;
+            document.getElementById('p2M3').innerText = t.p2M3;
+
+            document.getElementById('p3Title').innerText = t.p3Title;
+            document.getElementById('p3M1').innerText = t.p3M1;
+            document.getElementById('p3M2').innerText = t.p3M2;
+            document.getElementById('p3M3').innerText = t.p3M3;
+
+            // Form Text Translations
+            document.getElementById('s1Heading').innerText = t.s1Heading;
+            document.getElementById('lblFName').innerText = t.lblFName;
+            document.getElementById('lblAge').innerText = t.lblAge;
+            document.getElementById('lblGender').innerText = t.lblGender;
+            document.getElementById('lblWeight').innerText = t.lblWeight;
+            document.getElementById('lblHeight').innerText = t.lblHeight;
+            document.getElementById('lblPhone').innerText = t.lblPhone;
+            document.getElementById('btnNext1').innerText = t.btnNext;
+
+            document.getElementById('s2Heading').innerText = t.s2Heading;
+            document.getElementById('lblExp').innerText = t.lblExp;
+            document.getElementById('lblDays').innerText = t.lblDays;
+            document.getElementById('lblGoal').innerText = t.lblGoal;
+            document.getElementById('lblHealth').innerText = t.lblHealth;
+            document.getElementById('lblNotes').innerText = t.lblNotes;
+            document.getElementById('btnPrev2').innerText = t.btnPrev;
+            document.getElementById('btnNext2').innerText = t.btnNextReview;
+
+            document.getElementById('s3Heading').innerText = t.s3Heading;
+            document.getElementById('revName').innerText = t.revName;
+            document.getElementById('revAge').innerText = t.revAge;
+            document.getElementById('revGender').innerText = t.revGender;
+            document.getElementById('revWeight').innerText = t.revWeight;
+            document.getElementById('revHeight').innerText = t.revHeight;
+            document.getElementById('revPhone').innerText = t.revPhone;
+            document.getElementById('revExp').innerText = t.revExp;
+            document.getElementById('revDays').innerText = t.revDays;
+            document.getElementById('revGoal').innerText = t.revGoal;
+            document.getElementById('revHealth').innerText = t.revHealth;
+            document.getElementById('revNotes').innerText = t.revNotes;
+            document.getElementById('lblTerms').innerText = t.lblTerms;
+            document.getElementById('btnPrev3').innerText = t.edit;
+            document.getElementById('submitBtn').innerText = t.btnSubmit;
+        }
+
+        // Form Wizard Logic
+        function nextStep(step) {
+            if (step === 1) {
+                if(!document.getElementById('fullName').value || !document.getElementById('age').value || 
+                   !document.getElementById('weight').value || !document.getElementById('height').value || 
+                   !document.getElementById('phone').value) {
+                    alert(currentLang === 'ar' ? 'يرجى ملء جميع الحقول المطلوبة' : 'Please fill all required fields');
+                    return;
+                }
+            }
+            if (step === 2) {
+                if(!document.getElementById('goal').value) {
+                    alert(currentLang === 'ar' ? 'يرجى تحديد هدفك' : 'Please specify your goal');
+                    return;
+                }
+                populateReview();
+            }
+
+            document.getElementById(`step${step}`).classList.remove('active');
+            document.getElementById(`step${step + 1}`).classList.add('active');
+        }
+
+        function prevStep(step) {
+            document.getElementById(`step${step}`).classList.remove('active');
+            document.getElementById(`step${step - 1}`).classList.add('active');
+        }
+
+        function populateReview() {
+            document.getElementById('rName').innerText = document.getElementById('fullName').value;
+            document.getElementById('rAge').innerText = document.getElementById('age').value;
+            document.getElementById('rGender').innerText = document.getElementById('gender').value;
+            document.getElementById('rWeight').innerText = document.getElementById('weight').value + ' كجم';
+            document.getElementById('rHeight').innerText = document.getElementById('height').value + ' سم';
+            document.getElementById('rPhone').innerText = document.getElementById('phone').value;
+            document.getElementById('rExp').innerText = document.getElementById('experience').value;
+            document.getElementById('rDays').innerText = document.getElementById('days').value + ' أيام';
+            document.getElementById('rGoal').innerText = document.getElementById('goal').value;
+            document.getElementById('rHealth').innerText = document.getElementById('healthStatus').value;
+            document.getElementById('rNotes').innerText = document.getElementById('notes').value || '-';
+        }
+
+        function toggleSubmitBtn() {
+            const checkBox = document.getElementById('termsCheck');
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = !checkBox.checked;
+        }
+
+        function sendToWhatsApp() {
+            const name = document.getElementById('fullName').value;
+            const age = document.getElementById('age').value;
+            const gender = document.getElementById('gender').value;
+            const weight = document.getElementById('weight').value;
+            const height = document.getElementById('height').value;
+            const phone = document.getElementById('phone').value;
+            const exp = document.getElementById('experience').value;
+            const days = document.getElementById('days').value;
+            const goal = document.getElementById('goal').value;
+            const health = document.getElementById('healthStatus').value;
+            const notes = document.getElementById('notes').value || 'لا يوجد';
+
+            const message = `*بيانات عميل جديد* 📋
+------------------------------
+👤 *الاسم:* ${name}
+🎂 *السن:* ${age}
+🚻 *النوع:* ${gender}
+⚖️ *الوزن:* ${weight} كجم
+📏 *الطول:* ${height} سم
+📞 *الواتساب:* ${phone}
+🏋️‍♂️ *الخبرة التدريبية:* ${exp}
+📅 *أيام التمرين المتاحة:* ${days} أيام أسبوعياً
+🎯 *الهدف:* ${goal}
+🏥 *إصابات أو أمراض مزمنة:* ${health}
+📝 *ملاحظات إضافية:* ${notes}`;
+
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappNum = "201554571480";
+            window.open(`https://wa.me/${whatsappNum}?text=${encodedMessage}`, '_blank');
+        }
+    </script>
+</body>
+</html>
